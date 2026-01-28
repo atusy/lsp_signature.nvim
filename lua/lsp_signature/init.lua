@@ -304,7 +304,7 @@ local signature_handler = function(err, result, ctx, config)
   -- log('sig result', ctx, result, config)
   local client_id = ctx.client_id
   local bufnr = ctx.bufnr
-  if result == nil or result.signatures == nil or result.signatures[1] == nil then
+  if result == nil or result.signatures == nil or type(result.signatures) ~= 'table' or result.signatures[1] == nil then
     -- only close if this client opened the signature
     log('no valid signatures', result)
 
